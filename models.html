@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOLD MASTERS – Model Marketplace</title>
+<style>
+:root{--bg:#14110b;--surface:#1e1a11;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold-ink:#1a1405;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#faf6ea;--surface:#fffdf6;--line:#e4d9b8;--text:#2a2210;--muted:#6f6547;--gold:#9a6f0a;--gold-ink:#fff}}
+:root[data-theme="dark"]{--bg:#14110b;--surface:#1e1a11;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold-ink:#1a1405}
+html{color-scheme:dark light;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;letter-spacing:.04em;color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--text)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{padding:56px 0 28px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px}
+.hero p{color:var(--muted);max-width:60ch;margin:0}
+.sample{display:inline-block;margin-top:16px;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:4px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;padding:24px 0 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.card.feature{border-color:var(--gold)}
+.card h2{font-family:Georgia,serif;font-size:22px;margin:0 0 4px}
+.tags{color:var(--gold);font-size:14px;margin:0 0 16px}
+.card ul{margin:0 0 22px;padding:0;list-style:none;color:var(--muted);flex:1}
+.card li{padding:8px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;text-align:center;background:var(--gold);color:var(--gold-ink);border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer h3{color:var(--text);font-size:16px;margin:0 0 6px}
+footer p{margin:0 0 12px;max-width:80ch}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">GOLD MASTERS</div>
+  <nav aria-label="Main">
+    <a href="home.html" data-i18n="nv">Overview</a>
+    <a href="ai.html" data-i18n="nai">AI Insights</a>
+    <a href="models.html" data-i18n="nat" aria-current="page">AI Trading</a>
+    <a href="home.html#plans" data-i18n="npl">Plans</a>
+    <a href="brokers.html" data-i18n="nbr">Brokers</a>
+    <a href="app.html" data-i18n="nsi">Sign in</a>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="am" aria-pressed="false">አማርኛ</button>
+    </span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">Model Marketplace</h1>
+    <p data-i18n="sub">Choose an AI trading model built for the way you want to trade gold. Every model follows strict risk rules, and you stay in control.</p>
+    <span class="sample" data-i18n="sample">Sample models: replace the names and details with your real EA models.</span>
+  </section>
+
+  <section class="grid" aria-label="Models">
+    <article class="card">
+      <h2 data-i18n="m1t">M1 – Defensive Gold</h2>
+      <p class="tags" data-i18n="m1g">Low drawdown focus · Trend following</p>
+      <ul>
+        <li data-i18n="m1a">Small, controlled risk per trade</li>
+        <li data-i18n="m1b">Stops trading around high-impact news</li>
+        <li data-i18n="m1c">Fewer trades, steadier pace</li>
+      </ul>
+      <a class="btn" href="app.html" data-i18n="view">View details</a>
+    </article>
+    <article class="card feature">
+      <h2 data-i18n="m2t">M2 – Precision Gold</h2>
+      <p class="tags" data-i18n="m2g">Selective entries · Gold only</p>
+      <ul>
+        <li data-i18n="m2a">A few carefully chosen setups per week</li>
+        <li data-i18n="m2b">Every trade has a stop loss and take profits</li>
+        <li data-i18n="m2c">AI explains the reasoning behind each signal</li>
+      </ul>
+      <a class="btn" href="app.html" data-i18n="view">View details</a>
+    </article>
+    <article class="card">
+      <h2 data-i18n="m3t">M3 – Active Gold</h2>
+      <p class="tags" data-i18n="m3g">Multi-timeframe · Adaptive risk</p>
+      <ul>
+        <li data-i18n="m3a">Reads short and medium timeframes together</li>
+        <li data-i18n="m3b">Adjusts position size to market volatility</li>
+        <li data-i18n="m3c">More frequent trades than M1 and M2</li>
+      </ul>
+      <a class="btn" href="app.html" data-i18n="view">View details</a>
+    </article>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <h3 data-i18n="rwt">Risk warning</h3>
+  <p data-i18n="rw">GOLD MASTERS provides AI-driven market analysis. It is not investment advice and never promises profit. Trading carries high risk and you may lose part or all of your capital. All trading decisions are yours.</p>
+  <p data-i18n="dis">GOLD MASTERS does not hold client funds. AI trading runs only after you authorize it, and you are responsible for the results.</p>
+  <p>© 2026 GOLD MASTERS</p>
+</div></footer>
+
+<script>
+var T={
+en:{nv:"Overview",nai:"AI Insights",nat:"AI Trading",npl:"Plans",nbr:"Brokers",nsi:"Sign in",nb:"Brokers",n1:"Overview",n2:"AI Trading",n3:"Plans",n4:"Sign in",h1:"Model Marketplace",
+sub:"Choose an AI trading model built for the way you want to trade gold. Every model follows strict risk rules, and you stay in control.",
+sample:"Sample models: replace the names and details with your real EA models.",
+m1t:"M1 – Defensive Gold",m1g:"Low drawdown focus · Trend following",m1a:"Small, controlled risk per trade",m1b:"Stops trading around high-impact news",m1c:"Fewer trades, steadier pace",
+m2t:"M2 – Precision Gold",m2g:"Selective entries · Gold only",m2a:"A few carefully chosen setups per week",m2b:"Every trade has a stop loss and take profits",m2c:"AI explains the reasoning behind each signal",
+m3t:"M3 – Active Gold",m3g:"Multi-timeframe · Adaptive risk",m3a:"Reads short and medium timeframes together",m3b:"Adjusts position size to market volatility",m3c:"More frequent trades than M1 and M2",
+view:"View details",rwt:"Risk warning",
+rw:"GOLD MASTERS provides AI-driven market analysis. It is not investment advice and never promises profit. Trading carries high risk and you may lose part or all of your capital. All trading decisions are yours.",
+dis:"GOLD MASTERS does not hold client funds. AI trading runs only after you authorize it, and you are responsible for the results."},
+am:{nv:"አጠቃላይ እይታ",nai:"AI ትንታኔ",nat:"AI ትሬዲንግ",npl:"ፕላኖች",nbr:"ብሮከር",nsi:"ግባ",nb:"ብሮከር",n1:"አጠቃላይ እይታ",n2:"AI ትሬዲንግ",n3:"ፕላኖች",n4:"ግባ",h1:"የሞዴሎች ገበያ",
+sub:"ወርቅን ለመገበያየት በሚፈልጉት መንገድ የተሰራ AI ሞዴል ይምረጡ። ሁሉም ሞዴሎች ጥብቅ የአደጋ ደንብ ይከተላሉ፣ ቁጥጥሩም የእርስዎ ነው።",
+sample:"ናሙና ሞዴሎች፦ ስሞቹንና ዝርዝሩን በእውነተኛ የ EA ሞዴሎችዎ ይተኩ።",
+m1t:"M1 – ተከላካይ ወርቅ",m1g:"ዝቅተኛ ኪሳራ ትኩረት · የአዝማሚያ ተከታይ",m1a:"በእያንዳንዱ ትሬድ ትንሽና የተቆጣጠረ አደጋ",m1b:"ከፍተኛ ተጽዕኖ ባላቸው ዜናዎች አካባቢ ትሬዲንግ ያቆማል",m1c:"ጥቂት ትሬዶች፣ የተረጋጋ ፍጥነት",
+m2t:"M2 – ትክክለኛ ወርቅ",m2g:"የተመረጡ መግቢያዎች · ወርቅ ብቻ",m2a:"በሳምንት ጥቂት በጥንቃቄ የተመረጡ ዕድሎች",m2b:"እያንዳንዱ ትሬድ ስቶፕ ሎስና ቴክ ፕሮፊት አለው",m2c:"AI የእያንዳንዱን ሲግናል ምክንያት ያብራራል",
+m3t:"M3 – ንቁ ወርቅ",m3g:"ብዙ የጊዜ ክፈፎች · ተለዋዋጭ አደጋ",m3a:"አጭርና መካከለኛ የጊዜ ክፈፎችን አንድ ላይ ያነባል",m3b:"የፖዚሽን መጠንን ከገበያ ተለዋዋጭነት ጋር ያስተካክላል",m3c:"ከ M1 እና M2 የበለጠ ብዙ ትሬዶች",
+view:"ዝርዝር ይመልከቱ",rwt:"የአደጋ ማስጠንቀቂያ",
+rw:"GOLD MASTERS በ AI የሚመራ የገበያ ትንተና ይሰጣል። ይህ የኢንቨስትመንት ምክር አይደለም፣ ትርፍንም በፍጹም አይሰጥም። ትሬዲንግ ከፍተኛ አደጋ አለው፣ ከካፒታልዎ የተወሰነውን ወይም ሁሉንም ሊያጡ ይችላሉ። ሁሉም የትሬዲንግ ውሳኔዎች የእርስዎ ናቸው።",
+dis:"GOLD MASTERS የደንበኞችን ገንዘብ አይይዝም። AI ትሬዲንግ የሚሰራው እርስዎ ፈቃድ ከሰጡ በኋላ ብቻ ነው፣ ለውጤቱም እርስዎ ኃላፊ ነዎት።"}
+};
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(function(e){var v=T[l][e.getAttribute("data-i18n")];if(v)e.textContent=v});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+  try{localStorage.setItem("gm-lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
+var s="en";try{s=localStorage.getItem("gm-lang")||"en"}catch(e){}
+if(s!=="en")setLang(s);
+</script>
+</body>
+</html>
