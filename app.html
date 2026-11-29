@@ -3,285 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GOLD MASTERS – AI Signal</title>
+<title>GOLD MASTERS – AI</title>
 <style>
-:root{--bg:#0d0b07;--surface:#17130b;--card:#1d1810;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold2:#f0cf7a;--ink:#1a1405;--buy:#2fc59a;--sell:#f0455a;--warn:#e8b64a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#0d0b07;--surface:#17130b;--card:#1d1810;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold2:#f0cf7a;--ink:#1a1405;--buy:#2fc59a;--sell:#f0455a;--warn:#e8b64a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#faf6ea;--surface:#fffdf6;--card:#fffdf6;--line:#e4d9b8;--text:#2a2210;--muted:#6f6547;--gold:#9a6f0a;--gold2:#c79a2c;--ink:#fff;--buy:#14866a;--sell:#c4283c;--warn:#a87410}}
 :root[data-theme="dark"]{--bg:#0d0b07;--surface:#17130b;--card:#1d1810;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold2:#f0cf7a;--ink:#1a1405;--buy:#2fc59a;--sell:#f0455a;--warn:#e8b64a}
-html{color-scheme:dark light;scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+html{color-scheme:dark light}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
-.top div{max-width:520px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.04em;color:var(--gold)}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top>div{max-width:560px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.04em;color:var(--gold);text-decoration:none}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--muted);padding:6px 12px;font-size:14px}
 .lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
-main{max-width:520px;margin:0 auto;padding:16px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 18px;font-weight:600}
-.chip[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--ink)}
-.hz{display:flex;gap:8px;margin:12px 0}
-.hz .chip{padding:6px 14px;font-weight:500;font-size:14px}
-.sample{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:2px 9px;font-size:13px;margin-bottom:8px}
-.bubble{margin:10px 0 18px;display:flex;justify-content:flex-end}
-.bubble span{background:var(--gold);color:var(--ink);padding:10px 18px;border-radius:18px 18px 4px 18px;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-h2{font-family:Georgia,serif;font-size:20px;margin:0 0 6px;line-height:1.2}
-.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+main{max-width:560px;margin:0 auto;padding:14px}
+.card{background:linear-gradient(180deg,var(--card),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-family:Georgia,serif;font-size:19px;margin:0 0 8px;line-height:1.2}
+p{margin:0 0 10px;color:var(--muted)}small{color:var(--muted)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tz{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;color:var(--muted);font-size:14px}
-.dirb{text-align:center;font-weight:700;font-size:20px;padding:10px;border-radius:10px;margin:0 auto 12px;max-width:260px;background:rgba(47,197,154,.16)}
-.dirb.sell{background:rgba(240,69,90,.16)}
-.meta{text-align:center;color:var(--gold2);font-style:italic;font-size:15px}
-.px{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.px div{border-radius:10px;padding:10px 4px;text-align:center;border:1px solid var(--line)}
-.px small{display:block;font-weight:700;font-size:13px}.px b{font-size:15px}
-.px .ref{border-color:#4b6fe0}.px .tp{border-color:var(--buy)}.px .sl{border-color:var(--sell)}
-label{display:block;color:var(--muted);font-size:14px;margin:12px 0 4px}
-input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-weight:600}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin:16px 0 8px}
-.big{font-size:30px;font-weight:700;color:var(--buy)}
-.sc{margin:12px 0}.sc .row{font-size:15px}.sc .row b{font-size:20px}.sc .row b small{color:var(--muted);font-size:13px;font-weight:400}
-.track{height:8px;background:var(--line);border-radius:4px;margin-top:6px;position:relative}
-.track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#8a6a1c,var(--gold2))}
-.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.tiles div{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;color:var(--muted)}
-.tiles b{display:block;font-size:16px}
-.ok{color:var(--buy)}.bad{color:var(--sell)}.mid{color:var(--warn)}
-.interp p{color:var(--muted);margin:0;line-height:1.7}
-.sent{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:10px 0 6px}
-.sent i{display:block}.sent .l{background:var(--buy)}.sent .s{background:var(--sell)}
-.dist{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative}
-.dist .rw{display:contents}
-.dist .a,.dist .b{height:12px;margin:3px 0}
-.dist .a{display:flex;justify-content:flex-end}.dist .a i,.dist .b i{display:block;height:100%}
-.dist .a i{background:var(--sell)}.dist .b i{background:var(--buy)}
-.lead{text-align:center;color:var(--buy);font-weight:700;font-size:20px;border:1px solid var(--buy);border-radius:12px;padding:12px;margin-bottom:16px}
-.lead.sell{color:var(--sell);border-color:var(--sell)}
-.chg{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
-.chg span:last-child{font-weight:700}
-.help{display:grid;grid-template-columns:1fr;gap:10px}
-.help a{display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text);text-decoration:none;font-weight:600}
-.btn{background:var(--gold);color:var(--ink);border:0;border-radius:10px;padding:12px 18px;font-weight:700}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
-.bar div{max-width:520px;margin:0 auto;display:flex;gap:8px;justify-content:center}
-.bar button{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:11px 6px;font-size:14px}
-dialog{max-width:480px;width:calc(100% - 32px);background:var(--card);color:var(--text);border:1px solid var(--gold);border-radius:16px;padding:20px}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.msg{color:var(--gold);min-height:1.4em;margin:10px 0 0}
-footer{max-width:520px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px}
+.badge{border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:1px 8px;font-size:12px}
+.hero{text-align:center}.price{font-family:Georgia,serif;font-size:40px;font-weight:700;margin:4px 0}
+.dirb{display:inline-block;font-weight:700;padding:5px 16px;border-radius:999px;background:rgba(47,197,154,.16);color:var(--buy)}
+.dirb.sell{background:rgba(240,69,90,.16);color:var(--sell)}.dirb.mix{background:rgba(232,182,74,.16);color:var(--warn)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:9px 11px}.tile small{display:block;font-size:12px}.tile b{font-size:16px}
+.up b{color:var(--buy)}.down b{color:var(--sell)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a1c,var(--gold2))}
+#txt{color:var(--text);line-height:1.75;border-left:3px solid var(--gold);padding-left:12px;white-space:pre-wrap}
+.btn{background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--ink);border:0;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none;display:inline-block}
+.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}
+label{display:block;color:var(--muted);font-size:13px}
+input[type=number]{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit;font-weight:600;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sg{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.px{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.px div{border:1px solid var(--line);border-radius:9px;padding:7px 2px;text-align:center}.px small{display:block;font-size:11px;font-weight:700}.px b{font-size:13px}
+.px .tp{border-color:var(--buy)}.px .sl{border-color:var(--sell)}.px .en{border-color:#4b6fe0}
+.mr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.sw{position:relative;width:46px;height:26px;flex:none}.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;background:var(--line);border-radius:13px;transition:.2s}.sw span::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--gold)}.sw input:checked+span::before{transform:translateX(20px)}.sw input:focus-visible+span{outline:2px solid var(--gold2)}
+#chart{height:300px;border-radius:12px;overflow:hidden}
+.gate{text-align:center}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.nav div{max-width:560px;margin:0 auto;display:flex;gap:8px}.nav a{flex:1;text-align:center;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 4px;font-size:14px;text-decoration:none}
+footer{max-width:560px;margin:0 auto;padding:0 14px 16px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
-<div class="top"><div><a class="brand" href="home.html" style="text-decoration:none">GOLD MASTERS</a>
-  <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="am" aria-pressed="false">አማርኛ</button></span></div></div>
-
+<div class="top"><div><a class="brand" href="home.html">GOLD MASTERS</a>
+<span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="am" aria-pressed="false">አማርኛ</button></span></div></div>
 <main>
-  <div class="chips" id="syms" role="group" aria-label="Symbol"></div>
-  <div class="hz" id="hz" role="group" aria-label="Horizon"></div>
-  <span class="sample" data-i="sample">Sample data, not a real signal</span>
-  <div class="bubble"><span id="ask"></span></div>
+<section class="card gate" id="gate" hidden><h2 data-i="gt">Log in to see the live AI</h2><p data-i="gp">The AI brief and signals are for approved members.</p><a class="btn" href="index.html" data-i="gb">Log in</a></section>
 
-  <section class="card">
-    <div class="row tz"><span data-i="tz">Time zone</span><span id="tzv"></span></div>
-    <div class="dirb" id="dirb"></div>
-    <div class="meta" id="itime"></div>
-    <div class="meta" id="pa"></div>
-    <div class="px" id="px"></div>
-  </section>
+<section class="card hero"><div class="row"><h2 style="margin:0">XAUUSD</h2><span class="badge" id="src" hidden></span></div>
+<div class="price" id="price">–</div><span class="dirb mix" id="trend">–</span>
+<div class="tiles" id="tiles"></div>
+<p style="margin:12px 0 0;font-size:13px"><span data-i="rng">Position in 24h range</span></p><div class="bar"><i id="rngbar" style="width:50%"></i></div>
+<p style="margin:0;font-size:13px"><span data-i="rsi">RSI 14</span></p><div class="bar"><i id="rsibar" style="width:50%"></i></div></section>
 
-  <section class="card">
-    <h2 data-i="calc">Position calculator</h2>
-    <label for="bal" data-i="bal">Account balance (USD)</label><input id="bal" type="number" min="1" value="10000" inputmode="decimal">
-    <label for="rk" data-i="rk">Risk per trade (%)</label><input id="rk" type="number" min="0.1" max="10" step="0.1" value="1" inputmode="decimal">
-    <div class="calc"><div><small data-i="mr">Max risk amount</small><div class="big" id="r1">–</div></div><div><small data-i="lots">Suggested lot size</small><div class="big" id="r2">–</div></div></div>
-    <div class="px" style="grid-template-columns:1fr 1fr" id="cpx"></div>
-    <p class="sub" style="margin:12px 0 0" data-i="calcn">Uses your stop loss and 100 oz per lot for gold.</p>
-  </section>
+<section class="card"><div class="row"><h2 data-i="ai">AI interpretation</h2><button class="btn ghost" id="rf" data-i="rf">↻ Refresh</button></div>
+<div id="txt">…</div><p id="meta" style="font-size:12px;margin-top:10px"></p>
+<p style="font-size:12px" data-i="dis">For information only. Never a promise of profit. Always use a stop loss.</p></section>
 
-  <section class="card">
-    <h2 data-i="conf">Confidence factors</h2><p class="sub" data-i="confd">How strongly current market conditions support the AI direction.</p>
-    <div id="scores"></div>
-  </section>
+<section class="card"><h2 data-i="ch">Live chart</h2><div id="chart"></div></section>
 
-  <section class="card">
-    <h2 data-i="fc">Forecast</h2><p class="sub" data-i="fcd">Three possible paths for the next 0–6 hours. Possibilities, not promises.</p>
-    <svg id="chart" viewBox="0 0 300 190" width="100%" role="img" aria-label="Forecast chart"></svg>
-    <div class="row sub" style="margin:6px 0 0;font-size:13px"><span data-i="hist">History</span><span data-i="win">Forecast window: 0–6 hours</span></div>
-  </section>
+<section class="card"><h2 data-i="sg">Signals</h2>
+<div class="two"><label><span data-i="bal">Balance (USD)</span><input id="bal" type="number" min="1" value="10000" inputmode="decimal"></label><label><span data-i="rk">Risk per trade (%)</span><input id="rkp" type="number" min="0.1" max="10" step="0.1" value="1" inputmode="decimal"></label></div>
+<div id="sigs"><p data-i="load">Loading…</p></div>
+<p style="font-size:12px" data-i="cn">Suggested lots = balance × risk % ÷ (stop distance × contract size). An estimate, not advice.</p></section>
 
-  <section class="card">
-    <h2 data-i="ms">Market status</h2><p class="sub" data-i="msd">AI assessment of current market conditions.</p>
-    <div class="tiles"><div><span data-i="vol">Volatility change</span><b class="ok" data-i="stable">Stable</b></div><div><span data-i="anom">Price anomaly</span><b class="ok" data-i="normal">Normal</b></div><div><span data-i="unc">Market uncertainty</span><b class="mid" data-i="medium">Medium</b></div></div>
-  </section>
-
-  <section class="card interp"><h2 data-i="ai">AI interpretation</h2><p id="brief"></p></section>
-
-  <section class="card">
-    <h2 data-i="sen">Market sentiment</h2>
-    <div class="sent"><i class="l" id="sl"></i><i class="s" id="ss"></i></div>
-    <div class="row"><b class="ok" id="lp"></b><b class="bad" id="sp"></b></div>
-  </section>
-
-  <section class="card">
-    <h2 data-i="pd">Position distribution</h2><p class="sub" data-i="pdd">Long and short positioning across price levels.</p>
-    <div class="row sub" style="margin:0"><b class="bad" data-i="short">Short</b><b class="ok" data-i="long">Long</b></div>
-    <div class="dist" id="dist"></div>
-  </section>
-
-  <section class="card">
-    <h2 data-i="ev">Evidence summary</h2>
-    <div class="row"><p class="sub" style="margin:0;max-width:170px" data-i="evd">Further left means stronger buy evidence.</p>
-    <svg viewBox="0 0 200 118" width="170" aria-hidden="true"><defs><linearGradient id="g"><stop offset="0" stop-color="#2fc59a"/><stop offset="1" stop-color="#f0455a"/></linearGradient></defs>
-    <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
-    <g id="needle"><line x1="100" y1="100" x2="100" y2="36" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="currentColor"/></g>
-    <text x="22" y="116" fill="#2fc59a" font-size="13" font-weight="700" data-i="BUY">BUY</text><text x="148" y="116" fill="#f0455a" font-size="13" font-weight="700" data-i="SELL">SELL</text></svg></div>
-  </section>
-  <div class="lead" id="lead"></div>
-
-  <section class="card">
-    <h2 data-i="wc">What changed</h2><p class="sub" data-i="wcd">Compared with the previous reasoning</p>
-    <div class="chg"><span data-i="dir">Direction</span><span id="c1"></span></div>
-    <div class="chg"><span data-i="cf">Confidence</span><span id="c2"></span></div>
-    <div class="chg"><span data-i="en">Entry price</span><span id="c3"></span></div>
-  </section>
-
-  <section class="card">
-    <h2 data-i="help">Need help?</h2><p class="sub" data-i="helpd">Get one-to-one support from a dedicated advisor.</p>
-    <div class="help"><a href="#" id="tg">Telegram</a></div>
-  </section>
+<section class="card"><h2 data-i="bm">Bot mode</h2><p id="ms" data-i="msl">Loading…</p>
+<div class="mr"><div><b>AUTO</b><br><small data-i="au">Places orders by itself on confirmed signals</small></div><label class="sw"><input type="checkbox" id="swA" aria-label="Auto mode"><span></span></label></div>
+<div class="mr"><div><b>MANUAL</b><br><small data-i="ma">Shows signals only</small></div><label class="sw"><input type="checkbox" id="swM" aria-label="Manual mode"><span></span></label></div>
+<p id="mnote" style="margin-top:8px;font-size:13px"></p></section>
 </main>
-<footer data-i="rw">Risk warning: GOLD MASTERS provides AI-driven analysis, not investment advice, and never promises profit. Trading carries high risk and you may lose your capital. All trading decisions are yours.</footer>
-
-<div class="bar"><div>
-  <button data-d="dc" data-i="b1">Connect account</button><button data-d="dm" data-i="b2">AI trading</button><button data-d="dl" data-i="b3">View AI logs</button>
-</div></div>
-
-<dialog id="dc"><h2 data-i="b1">Connect account</h2>
-  <p class="sub" data-i="cn">Connect your Exness MT5 account to enable AI trading. Your funds stay with the broker.</p>
-  <label for="mtl" data-i="ml">MT5 login number</label><input id="mtl" inputmode="numeric" autocomplete="off">
-  <label for="mts" data-i="mv">Server</label><input id="mts" placeholder="Exness-MT5Real" autocomplete="off">
-  <p class="sub" style="margin-top:12px" data-i="cw">Preview only: nothing is sent or saved. Never share your password here.</p>
-  <button class="btn" id="conn" data-i="cb">Connect</button> <button class="btn" style="background:none;color:var(--gold);border:1px solid var(--gold)" data-close data-i="close">Close</button><p class="msg" id="cmsg" role="status"></p></dialog>
-<dialog id="dm"><h2 data-i="b2">AI trading</h2>
-  <p class="sub" data-i="mn">Choose a model. Selection is a preview and is not saved yet.</p>
-  <p><button class="btn" data-pick="M1">M1 – <span data-i="m1">Defensive Gold</span></button></p>
-  <p><button class="btn" data-pick="M2">M2 – <span data-i="m2">Precision Gold</span></button></p>
-  <p><button class="btn" data-pick="M3">M3 – <span data-i="m3">Active Gold</span></button></p>
-  <p class="msg" id="pk" role="status"></p><button class="btn" style="background:none;color:var(--gold);border:1px solid var(--gold)" data-close data-i="close">Close</button></dialog>
-<dialog id="dl"><h2 data-i="b3">View AI logs</h2><span class="sample" data-i="sample2">Sample entries</span>
-  <div class="chg"><span>XAUUSD Buy</span><span data-i="g1" style="font-weight:400">Entry, stop loss, take profits saved</span></div>
-  <div class="chg"><span data-i="g2">News filter</span><span data-i="g3" style="font-weight:400">Trading paused before high-impact news</span></div>
-  <button class="btn" style="background:none;color:var(--gold);border:1px solid var(--gold)" data-close data-i="close">Close</button></dialog>
-
+<footer data-i="rw">Risk warning: GOLD MASTERS provides AI-driven analysis, not investment advice, and never promises profit. Trading carries high risk. All trading decisions are yours.</footer>
+<nav class="nav"><div><a href="index.html" data-i="n1">Account</a><a href="home.html#plans" data-i="n2">Plans</a><a id="tg" href="https://t.me/profissinalbot" target="_blank" rel="noopener">Telegram</a></div></nav>
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-var L="en";
-var T={
-en:{sample:"Sample data, not a real signal",sample2:"Sample entries",tz:"Time zone",calc:"Position calculator",bal:"Account balance (USD)",rk:"Risk per trade (%)",mr:"Max risk amount",lots:"Suggested lot size",calcn:"Uses your stop loss and 100 oz per lot for gold.",
-conf:"Confidence factors",confd:"How strongly current market conditions support the AI direction.",fc:"Forecast",fcd:"Three possible paths for the next 0–6 hours. Possibilities, not promises.",hist:"History",win:"Forecast window: 0–6 hours",
-ms:"Market status",msd:"AI assessment of current market conditions.",vol:"Volatility change",stable:"Stable",anom:"Price anomaly",normal:"Normal",unc:"Market uncertainty",medium:"Medium",ai:"AI interpretation",
-sen:"Market sentiment",pd:"Position distribution",pdd:"Long and short positioning across price levels.",short:"Short",long:"Long",ev:"Evidence summary",evd:"Further left means stronger buy evidence.",BUY:"BUY",SELL:"SELL",
-wc:"What changed",wcd:"Compared with the previous reasoning",dir:"Direction",cf:"Confidence",en:"Entry price",help:"Need help?",helpd:"Get one-to-one support from a dedicated advisor.",email:"Email",
-b1:"Connect account",b2:"AI trading",b3:"View AI logs",close:"Close",cn:"Connect your Exness MT5 account to enable AI trading. Your funds stay with the broker.",ml:"MT5 login number",mv:"Server",cw:"Preview only: nothing is sent or saved. Never share your password here.",cb:"Connect",cdone:"Not connected: the server connection is not set up yet.",
-mn:"Choose a model. Selection is a preview and is not saved yet.",m1:"Defensive Gold",m2:"Precision Gold",m3:"Active Gold",picked:"Selected (preview only):",g1:"Entry, stop loss, take profits saved",g2:"News filter",g3:"Trading paused before high-impact news",
-Short:"Short",Medium:"Medium",Long:"Long",Buy:"Buy",Sell:"Sell",signal:"Signal",direction:"Direction",itime:"Inference time",pa:"Price at analysis",ref:"Reference",
-s1:"Trend",s2:"Momentum",s3:"Market structure",s4:"Support and resistance",s5:"News safety",leadB:"Buy evidence leads",leadS:"Sell evidence leads",
-b_1:"Gold is trading above its short-term average with firm momentum. The setup stays valid while price holds above the stop level. High-impact news can change this quickly.",
-b_2:"Silver moves in a narrow range. The setup is weaker than gold and needs a clear break to confirm.",
-b_3:"The pair is drifting lower under pressure. The sell setup stays valid below the stop level.",
-rw:"Risk warning: GOLD MASTERS provides AI-driven analysis, not investment advice, and never promises profit. Trading carries high risk and you may lose your capital. All trading decisions are yours."},
-am:{sample:"ናሙና ዳታ፣ እውነተኛ ሲግናል አይደለም",sample2:"ናሙና መዝገቦች",tz:"የሰዓት ሰቅ",calc:"የፖዚሽን ካልኩሌተር",bal:"የአካውንት ቀሪ ሂሳብ (USD)",rk:"በእያንዳንዱ ትሬድ አደጋ (%)",mr:"ከፍተኛ የአደጋ መጠን",lots:"የሚመከር የሎት መጠን",calcn:"ስቶፕ ሎስዎን እና ለወርቅ በአንድ ሎት 100 አውንስ ይጠቀማል።",
-conf:"የእምነት ምክንያቶች",confd:"አሁን ያለው የገበያ ሁኔታ የ AI አቅጣጫን ምን ያህል እንደሚደግፍ።",fc:"ትንበያ",fcd:"ለሚቀጥሉት 0–6 ሰዓታት ሶስት ሊሆኑ የሚችሉ መንገዶች። ዕድሎች እንጂ ተስፋ ቃሎች አይደሉም።",hist:"ታሪክ",win:"የትንበያ መስኮት፦ 0–6 ሰዓት",
-ms:"የገበያ ሁኔታ",msd:"የ AI የወቅቱ የገበያ ሁኔታ ግምገማ።",vol:"የተለዋዋጭነት ለውጥ",stable:"የተረጋጋ",anom:"የዋጋ ያልተለመደነት",normal:"መደበኛ",unc:"የገበያ እርግጠኝነት ማጣት",medium:"መካከለኛ",ai:"የ AI ትርጓሜ",
-sen:"የገበያ ስሜት",pd:"የፖዚሽን ስርጭት",pdd:"በዋጋ ደረጃዎች ላይ የሎንግና ሾርት ፖዚሽን።",short:"ሾርት",long:"ሎንግ",ev:"የማስረጃ ማጠቃለያ",evd:"ወደ ግራ በሄደ መጠን የግዢ ማስረጃ ጠንካራ ነው።",BUY:"ግዛ",SELL:"ሽጥ",
-wc:"ምን ተቀየረ",wcd:"ከቀዳሚው ማመዛዘን ጋር ሲነጻጸር",dir:"አቅጣጫ",cf:"እምነት",en:"የመግቢያ ዋጋ",help:"እርዳታ ይፈልጋሉ?",helpd:"ከተመደበ አማካሪ የአንድ ለአንድ ድጋፍ ያግኙ።",email:"ኢሜይል",
-b1:"አካውንት አገናኝ",b2:"AI ትሬዲንግ",b3:"AI መዝገብ",close:"ዝጋ",cn:"AI ትሬዲንግን ለማንቃት የ Exness MT5 አካውንትዎን ያገናኙ። ገንዘብዎ በብሮከሩ ዘንድ ይቆያል።",ml:"የ MT5 መግቢያ ቁጥር",mv:"ሰርቨር",cw:"ቅድመ እይታ ብቻ፦ ምንም አይላክም ወይም አይቀመጥም። የይለፍ ቃልዎን እዚህ በጭራሽ አያጋሩ።",cb:"አገናኝ",cdone:"አልተገናኘም፦ የሰርቨር ግንኙነት ገና አልተዘጋጀም።",
-mn:"ሞዴል ይምረጡ። ምርጫው ቅድመ እይታ ነው፣ ገና አይቀመጥም።",m1:"ተከላካይ ወርቅ",m2:"ትክክለኛ ወርቅ",m3:"ንቁ ወርቅ",picked:"ተመርጧል (ቅድመ እይታ ብቻ)፦",g1:"መግቢያ፣ ስቶፕ ሎስና ቴክ ፕሮፊት ተቀምጠዋል",g2:"የዜና ማጣሪያ",g3:"ከፍተኛ ተጽዕኖ ካለው ዜና በፊት ትሬዲንግ ቆሟል",
-Short:"አጭር",Medium:"መካከለኛ",Long:"ረጅም",Buy:"ግዛ",Sell:"ሽጥ",signal:"ሲግናል",direction:"አቅጣጫ",itime:"የትንተና ጊዜ",pa:"በትንተና ጊዜ ዋጋ",ref:"መነሻ",
-s1:"አዝማሚያ",s2:"ሞመንተም",s3:"የገበያ መዋቅር",s4:"ድጋፍና ተቃውሞ",s5:"የዜና ደህንነት",leadB:"የግዢ ማስረጃ ይመራል",leadS:"የሽያጭ ማስረጃ ይመራል",
-b_1:"ወርቅ ከአጭር ጊዜ አማካይ በላይ በጠንካራ ሞመንተም እየተገበያየ ነው። ዋጋው ከስቶፕ ደረጃ በላይ እስከቆየ ድረስ ዕድሉ ትክክል ነው። ከፍተኛ ተጽዕኖ ያለው ዜና ይህንን በፍጥነት ሊቀይር ይችላል።",
-b_2:"ብር በጠባብ ክልል ውስጥ ይንቀሳቀሳል። ዕድሉ ከወርቅ ደካማ ነው፣ ለማረጋገጥ ግልጽ መስበር ይፈልጋል።",
-b_3:"ጥንዱ በጫና ወደ ታች እየተንሳፈፈ ነው። ከስቶፕ ደረጃ በታች እስከሆነ የሽያጭ ዕድሉ ትክክል ነው።",
-rw:"የአደጋ ማስጠንቀቂያ፦ GOLD MASTERS በ AI የሚመራ ትንተና ይሰጣል፣ የኢንቨስትመንት ምክር አይደለም፣ ትርፍንም በፍጹም አይሰጥም። ትሬዲንግ ከፍተኛ አደጋ አለው፣ ካፒታልዎን ሊያጡ ይችላሉ። ሁሉም ውሳኔዎች የእርስዎ ናቸው።"}
-};
-var D={XAUUSD:{d:"Buy",e:2650,sl:2642.5,t:[2658,2665],v:100,c:76.1,sc:[35,80,75,60,70],long:48.7,prev:["Sell",86.2,2631.5],b:1,n:"GOLD"},
-XAGUSD:{d:"Buy",e:31.2,sl:30.8,t:[31.5,31.8],v:5000,c:61.4,sc:[55,48,52,58,60],long:53.2,prev:["Buy",58.0,30.95],b:2,n:"SILVER"},
-EURUSD:{d:"Sell",e:1.0850,sl:1.0885,t:[1.0820,1.0790],v:100000,c:68.3,sc:[64,58,61,55,62],long:44.9,prev:["Buy",54.7,1.0902],b:3,n:"EURUSD"}};
-var H={Short:1,Medium:2,Long:3},sym="XAUUSD",hor="Short";
-function t(k){return T[L][k]||k}
-function $(i){return document.getElementById(i)}
-function fx(n){return sym==="EURUSD"?n.toFixed(4):n.toFixed(2)}
-function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
-function vals(){var d=D[sym],m=H[hor],g=d.d==="Buy"?1:-1,dist=Math.abs(d.e-d.sl)*m;return{d:d,m:m,g:g,dist:dist,sl:d.e-g*dist,tp:d.t.map(function(x){return d.e+(x-d.e)*m})}}
-function chips(){
-  $("syms").innerHTML=Object.keys(D).map(function(k){return '<button class="chip" data-k="'+k+'" aria-pressed="'+(k===sym)+'">'+k+'</button>'}).join("");
-  $("hz").innerHTML=Object.keys(H).map(function(k){return '<button class="chip" data-h="'+k+'" aria-pressed="'+(k===hor)+'">'+t(k)+'</button>'}).join("");
-  $("syms").querySelectorAll("button").forEach(function(b){b.onclick=function(){sym=b.dataset.k;chips();render()}});
-  $("hz").querySelectorAll("button").forEach(function(b){b.onclick=function(){hor=b.dataset.h;chips();render()}});
+var API="https://my-web-app-1-ge6h.onrender.com",L="en",bal=10000,rk=1,sigs=[],tok="";
+try{tok=localStorage.getItem("gmToken")||"";bal=parseFloat(localStorage.getItem("gmBal"))||10000;rk=parseFloat(localStorage.getItem("gmRisk"))||1;L=localStorage.getItem("gm-lang")==="am"?"am":"en"}catch(e){}
+var T={en:{gt:"Log in to see the live AI",gp:"The AI brief and signals are for approved members.",gb:"Log in",rng:"Position in 24h range",rsi:"RSI 14",ai:"AI interpretation",rf:"↻ Refresh",dis:"For information only. Never a promise of profit. Always use a stop loss.",ch:"Live chart",sg:"Signals",bal:"Balance (USD)",rk:"Risk per trade (%)",load:"Loading…",cn:"Suggested lots = balance × risk % ÷ (stop distance × contract size). An estimate, not advice.",bm:"Bot mode",msl:"Loading…",au:"Places orders by itself on confirmed signals",ma:"Shows signals only",rw:"Risk warning: GOLD MASTERS provides AI-driven analysis, not investment advice, and never promises profit. Trading carries high risk. All trading decisions are yours.",n1:"Account",n2:"Plans",up:"▲ Bullish",dn:"▼ Bearish",mx:"◆ Mixed",lots:"Suggested lots",score:"Setup score",none:"No active signals yet.",fol:"Follow",h24:"24h change",hl:"24h high / low",news:"News",inm:" in {m} min",now:" now",upd:"Updated",byai:" • written by AI from the live data",byr:" • rule-based summary",ai_:"AI",au_:"Auto",conf:"Turn AUTO MODE ON?\n\nThe EA will place REAL orders on your MT5 account when a fully confirmed signal appears. Test on a demo account first.\n\nContinue?",sent:"Request sent: ",wait:". Waiting for the EA…",paused:"⛔ Paused by admin",on:"🟢 EA online • mode: ",off:"⚪ EA offline. Last request: "},
+am:{gt:"የቀጥታውን AI ለማየት ይግቡ",gp:"የ AI ማጠቃለያና ሲግናሎች ለጸደቁ አባላት ናቸው።",gb:"ግባ",rng:"በ24 ሰዓት ክልል ውስጥ ያለ ቦታ",rsi:"RSI 14",ai:"የ AI ትርጓሜ",rf:"↻ አድስ",dis:"ለመረጃ ብቻ። ትርፍን በፍጹም አያረጋግጥም። ሁልጊዜ ስቶፕ ሎስ ይጠቀሙ።",ch:"የቀጥታ ቻርት",sg:"ሲግናሎች",bal:"ቀሪ ሂሳብ (USD)",rk:"በእያንዳንዱ ትሬድ አደጋ (%)",load:"በመጫን ላይ…",cn:"የሚመከር ሎት = ቀሪ ሂሳብ × አደጋ % ÷ (የስቶፕ ርቀት × የኮንትራት መጠን)። ግምት ነው፣ ምክር አይደለም።",bm:"የቦት ሞድ",msl:"በመጫን ላይ…",au:"በተረጋገጡ ሲግናሎች በራሱ ትዕዛዝ ያስገባል",ma:"ሲግናሎችን ብቻ ያሳያል",rw:"የአደጋ ማስጠንቀቂያ፦ GOLD MASTERS በ AI የሚመራ ትንተና ይሰጣል፣ የኢንቨስትመንት ምክር አይደለም፣ ትርፍንም በፍጹም አይሰጥም። ትሬዲንግ ከፍተኛ አደጋ አለው። ሁሉም ውሳኔዎች የእርስዎ ናቸው።",n1:"አካውንት",n2:"ፕላኖች",up:"▲ ወደ ላይ",dn:"▼ ወደ ታች",mx:"◆ የተቀላቀለ",lots:"የሚመከር ሎት",score:"የ setup ውጤት",none:"ገና ንቁ ሲግናል የለም።",fol:"ተከተል",h24:"የ24 ሰዓት ለውጥ",hl:"የ24 ሰዓት ከፍተኛ / ዝቅተኛ",news:"ዜና",inm:" በ{m} ደቂቃ",now:" አሁን",upd:"ተዘምኗል",byai:" • በ AI ከቀጥታ ዳታ የተጻፈ",byr:" • በህግ የተመሰረተ ማጠቃለያ",ai_:"AI",au_:"ራስ-ሰር",conf:"AUTO MODE ይብራ?\n\nሙሉ በሙሉ የተረጋገጠ ሲግናል ሲመጣ EA በ MT5 አካውንትዎ ላይ እውነተኛ ትዕዛዞችን ያስገባል። መጀመሪያ በዴሞ አካውንት ይሞክሩ።\n\nይቀጥሉ?",sent:"ጥያቄ ተልኳል፦ ",wait:"። EA እየተጠበቀ ነው…",paused:"⛔ በአድሚን ቆሟል",on:"🟢 EA በርቷል • ሞድ፦ ",off:"⚪ EA ጠፍቷል። የመጨረሻ ጥያቄ፦ "}};
+function t(k){return T[L][k]||k}function $(i){return document.getElementById(i)}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+async function get(p,o){var r=await fetch(API+p,Object.assign({headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok}},o||{}));var j=await r.json();if(!r.ok)throw new Error(j.error||"Request failed");return j}
+function tile(l,v,c){return '<div class="tile '+(c||"")+'"><small>'+esc(l)+'</small><b>'+esc(v)+'</b></div>'}
+async function loadAI(){
+ $("txt").textContent="…";
+ try{var j=await get("/api/ai/brief?lang="+L),f=j.facts||{},h="";
+  if(f.price!=null){$("price").textContent=f.price;var tr=f.trend==="up"?["up","",t("up")]:f.trend==="down"?["down","sell",t("dn")]:["","mix",t("mx")];var e=$("trend");e.textContent=tr[2];e.className="dirb "+tr[1];
+   h+=tile("RSI 14",f.rsi14)+tile(t("h24"),f.change_24h_pct+"%",f.change_24h_pct>=0?"up":"down")+tile(t("hl"),f.high_24h+" / "+f.low_24h)+tile("ATR 14",f.atr14);
+   var hi=+f.high_24h,lo=+f.low_24h,p=+f.price;if(hi>lo)$("rngbar").style.width=Math.max(0,Math.min(100,(p-lo)/(hi-lo)*100))+"%";
+   var rs=+f.rsi14;if(rs>=0)$("rsibar").style.width=Math.max(0,Math.min(100,rs))+"%"}
+  (f.news||[]).forEach(function(n){h+=tile(t("news"),n.event+(n.in_minutes>0?t("inm").replace("{m}",n.in_minutes):t("now")))});
+  $("tiles").innerHTML=h;$("txt").textContent=j.text;
+  var b=$("src");b.hidden=false;b.textContent=j.source==="ai"?t("ai_"):t("au_");
+  $("meta").textContent=t("upd")+" "+new Date(j.generated_at).toLocaleTimeString()+(j.source==="ai"?t("byai"):t("byr"));
+ }catch(e){$("txt").textContent=e.message}
 }
-function chart(v){
-  var d=v.d,r=rnd(sym.length*7+3),p=d.e*0.994,c=[],i,k;
-  for(i=0;i<12;i++){var o=p,cl=o+(r()-.42)*d.e*.0016;c.push([o,cl,Math.max(o,cl)+r()*d.e*.0006,Math.min(o,cl)-r()*d.e*.0006]);p=cl}
-  var last=c[11][1],step=d.e*.0011,up=[],sd=[],dn=[];
-  for(k=0;k<=8;k++){up.push(last+step*k*1.3+(r()-.5)*step);sd.push(last+(r()-.5)*step*1.6);dn.push(last-step*k*1.3+(r()-.5)*step)}
-  var all=[].concat.apply([],c).concat(up,dn),mn=Math.min.apply(0,all),mx=Math.max.apply(0,all);
-  var Y=function(x){return 175-(x-mn)/(mx-mn)*160},X=function(j){return 12+j*13};
-  var s="";
-  c.forEach(function(q,j){var col=q[1]>=q[0]?"var(--buy)":"var(--sell)",x=X(j);s+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(q[2])+'" y2="'+Y(q[3])+'" stroke="'+col+'"/><rect x="'+(x-4)+'" y="'+Y(Math.max(q[0],q[1]))+'" width="8" height="'+Math.max(2,Math.abs(Y(q[0])-Y(q[1])))+'" fill="'+col+'"/>'});
-  [[up,"var(--buy)"],[sd,"#6f8ff0"],[dn,"var(--sell)"]].forEach(function(a){s+='<polyline fill="none" stroke="'+a[1]+'" stroke-width="2" stroke-dasharray="4 3" points="'+a[0].map(function(y,j){return (X(11)+j*14)+","+Y(y)}).join(" ")+'"/>'});
-  s+='<line x1="'+X(11)+'" x2="'+X(11)+'" y1="8" y2="180" stroke="var(--muted)" stroke-dasharray="3 3"/><circle cx="'+X(11)+'" cy="'+Y(last)+'" r="5" fill="#6f8ff0"/>';
-  $("chart").innerHTML=s;return last;
+function unit(s){s=String(s||"").toUpperCase();if(/XAU|GOLD/.test(s))return 100;if(/XAG|SILVER/.test(s))return 5000;if(/^(EURUSD|GBPUSD|AUDUSD|NZDUSD)/.test(s))return 100000;return 0}
+function lots(x){var d=Math.abs(+x.entry-+x.sl),u=unit(x.symbol);if(!(d>0)||!u||!(bal>0)||!(rk>0))return "–";return (bal*rk/100/(d*u)).toFixed(2)}
+function drawSigs(){
+ $("sigs").innerHTML=sigs.length?sigs.map(function(x,i){var buy=/buy/i.test(x.direction),c=+x.confidence;if(c>0&&c<=1)c*=100;c=isNaN(c)?0:Math.min(100,Math.max(0,c));
+  function q(l,v,k){return v==null||v===""?"":'<div class="'+k+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>'}
+  return '<div class="sg"><div class="row"><b>'+esc(x.symbol)+' <small>'+esc(x.timeframe)+'</small></b><span class="dirb'+(buy?"":" sell")+'">'+esc(x.direction)+'</span></div><div class="px">'+q("Entry",x.entry,"en")+q("TP1",x.tp1,"tp")+q("TP2",x.tp2,"tp")+q("TP3",x.tp3,"tp")+q("SL",x.sl,"sl")+'</div><div class="row" style="margin-top:10px"><small>'+t("score")+'</small><b>'+c.toFixed(0)+'/100</b></div><div class="bar"><i style="width:'+c+'%"></i></div><div class="row"><span>'+t("lots")+' <b id="l'+i+'" style="color:var(--buy)">'+lots(x)+'</b></span></div></div>'}).join(""):"<p>"+t("none")+"</p>";
 }
-function calc(){
-  var v=vals(),b=parseFloat($("bal").value),k=parseFloat($("rk").value);
-  if(!(b>0)||!(k>0)){$("r1").textContent="–";$("r2").textContent="–";return}
-  var risk=b*k/100;$("r1").textContent="$"+risk.toFixed(2);$("r2").textContent=(risk/(v.dist*v.d.v)).toFixed(2)+" lots";
+async function loadSigs(){try{var j=await get("/api/signals");sigs=j.signals||[];drawSigs()}catch(e){$("sigs").innerHTML="<p>"+esc(e.message)+"</p>"}}
+function recalc(){bal=parseFloat($("bal").value);rk=parseFloat($("rkp").value);try{localStorage.setItem("gmBal",bal);localStorage.setItem("gmRisk",rk)}catch(e){}sigs.forEach(function(x,i){var n=$("l"+i);if(n)n.textContent=lots(x)})}
+async function loadMode(){
+ try{var j=await get("/api/bot/mode"),cur=j.online?(/AUTO/i.test(j.state)?"AUTO":"MANUAL"):j.requested;
+  $("swA").checked=cur==="AUTO";$("swM").checked=cur==="MANUAL";$("swA").disabled=!j.auto_allowed||j.paused;$("swM").disabled=j.paused;
+  $("ms").textContent=j.paused?t("paused"):j.online?t("on")+cur+(j.equity!=null?" • equity "+Number(j.equity).toFixed(2):""):t("off")+j.requested;
+ }catch(e){$("ms").textContent=e.message;$("swA").disabled=$("swM").disabled=true}
 }
-function render(){
-  var v=vals(),d=v.d,buy=d.d==="Buy",now=new Date();
-  $("ask").textContent=t(hor)+" "+sym+" "+t("signal");
-  $("tzv").textContent=Intl.DateTimeFormat().resolvedOptions().timeZone;
-  $("dirb").textContent=t("direction")+": "+t(d.d);$("dirb").className="dirb"+(buy?"":" sell");
-  var last=chart(v);
-  $("itime").textContent=t("itime")+": "+now.toLocaleString();
-  $("pa").textContent=t("pa")+": "+fx(last);
-  $("px").innerHTML='<div class="ref"><small>'+t("ref")+'</small><b>'+fx(d.e)+'</b></div><div class="tp"><small>TP1</small><b>'+fx(v.tp[0])+'</b></div><div class="tp"><small>TP2</small><b>'+fx(v.tp[1])+'</b></div><div class="sl"><small>SL</small><b>'+fx(v.sl)+'</b></div>';
-  $("cpx").innerHTML='<div><small>'+t("ref")+'</small><b>'+fx(d.e)+'</b></div><div><small>SL</small><b>'+fx(v.sl)+'</b></div><div><small>Stop distance</small><b>'+fx(v.dist)+'</b></div><div><small>Instrument</small><b>'+d.n+'</b></div>';
-  $("scores").innerHTML=d.sc.map(function(x,i){return '<div class="sc"><div class="row"><span>'+t("s"+(i+1))+'</span><b>'+x+'<small>/100</small></b></div><div class="track"><i style="width:'+x+'%"></i></div></div>'}).join("");
-  $("brief").textContent=t("b_"+d.b);
-  $("sl").style.width=d.long+"%";$("ss").style.width=(100-d.long)+"%";$("lp").textContent=t("long")+" "+d.long.toFixed(2)+"%";$("sp").textContent=t("short")+" "+(100-d.long).toFixed(2)+"%";
-  var r=rnd(sym.length*11+5),h="",i;
-  for(i=0;i<24;i++){h+='<div class="a"><i style="width:'+(r()*90+4)+'%"></i></div><div class="b"><i style="width:'+(r()*90+4)+'%"></i></div>'}
-  $("dist").innerHTML=h;
-  var e=buy?d.c/100:1-d.c/100;
-  $("needle").setAttribute("transform","rotate("+((0.5-e)*180)+" 100 100)");
-  $("lead").textContent=t(e>.5?"leadB":"leadS");$("lead").className="lead"+(e>.5?"":" sell");
-  $("c1").innerHTML='<span class="'+(d.prev[0]==="Buy"?"ok":"bad")+'">'+t(d.prev[0])+'</span> → <span class="'+(buy?"ok":"bad")+'">'+t(d.d)+'</span>';
-  $("c2").textContent=d.prev[1].toFixed(1)+"% → "+d.c.toFixed(1)+"%";
-  $("c3").textContent=fx(d.prev[2])+" → "+fx(d.e);
-  calc();
+async function setMode(which,el){
+ var mode=el.checked?which:"OFF";
+ if(mode==="AUTO"&&!confirm(t("conf"))){el.checked=false;return}
+ $("swA").checked=mode==="AUTO";$("swM").checked=mode==="MANUAL";
+ try{var j=await get("/api/bot/mode",{method:"POST",body:JSON.stringify({mode:mode})});$("mnote").textContent=t("sent")+mode+t("wait");setTimeout(loadMode,20000)}catch(e){$("mnote").textContent=e.message;loadMode()}
 }
-function setLang(l){
-  L=l;document.documentElement.lang=l;
-  document.querySelectorAll("[data-i]").forEach(function(e){var v=T[l][e.getAttribute("data-i")];if(v)e.textContent=v});
-  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
-  chips();render();
-  try{localStorage.setItem("gm-lang",l)}catch(x){}
-}
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
-var TG="";if(TG){$("tg").href=TG;$("tg").target="_blank";$("tg").rel="noopener"}
-$("bal").oninput=calc;$("rk").oninput=calc;
-document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){$(b.dataset.d).showModal()}});
-document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
-document.querySelectorAll("[data-pick]").forEach(function(b){b.onclick=function(){$("pk").textContent=t("picked")+" "+b.dataset.pick}});
-$("conn").onclick=function(){$("cmsg").textContent=t("cdone")};
-var s="en";try{s=localStorage.getItem("gm-lang")||"en"}catch(x){}
-setLang(s);
+function chart(){try{new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"60",theme:document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),autosize:true,hide_side_toolbar:true,locale:L==="am"?"en":"en"})}catch(e){$("chart").textContent="Chart unavailable"}}
+function setLang(l){L=l;document.documentElement.lang=l;try{localStorage.setItem("gm-lang",l)}catch(e){}
+ document.querySelectorAll("[data-i]").forEach(function(e){var v=T[l][e.dataset.i];if(v)e.textContent=v});
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+ if(tok){loadAI();drawSigs();loadMode()}}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+$("rf").onclick=loadAI;$("bal").oninput=recalc;$("rkp").oninput=recalc;$("bal").value=bal;$("rkp").value=rk;
+$("swA").onchange=function(){setMode("AUTO",this)};$("swM").onchange=function(){setMode("MANUAL",this)};
+chart();
+if(!tok){$("gate").hidden=false;$("txt").textContent="–";$("sigs").textContent="";$("ms").textContent=""}
+document.documentElement.lang=L;setLang(L);if(tok)loadSigs();
 </script>
 </body>
 </html>
