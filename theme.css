@@ -50,3 +50,42 @@ th,td{border-bottom:1px solid var(--line)}
 #tabbar button{background:none;color:var(--muted);border-radius:0}
 #tabbar button.active{color:var(--gold)}
 @media(max-width:768px){nav button{border-bottom-width:3px!important;border-radius:0!important}}
+
+/* ---- compact app layout (TradingTop style) ---- */
+header{padding:8px 12px!important}
+header h1{font-size:18px}
+header small{display:none}
+.brand img{width:34px;height:34px}
+nav{padding:8px 10px!important;gap:6px!important;overflow-x:auto;flex-wrap:nowrap!important;white-space:nowrap;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:var(--surface);color:var(--muted);border:1px solid var(--line)!important;border-radius:999px!important;font-size:14px;padding:7px 14px!important;min-height:0!important;margin:0!important}
+nav button:hover,nav button:focus-visible{background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--ink);border-color:var(--gold)!important}
+main{padding:12px!important;max-width:640px!important}
+.card{padding:14px;margin-bottom:12px;border-radius:14px}
+.grid{gap:12px!important;margin-bottom:12px}
+h2{font-size:19px;margin:0 0 8px}
+#symbols{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+#symbols button{flex:0 0 auto;background:var(--surface);color:var(--text);border:1px solid var(--line);padding:8px 16px;min-height:0}
+#symbols button:hover{border-color:var(--gold);background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--ink)}
+#tvChart{height:360px!important}
+#tabbar button{font-size:11px}
+.sgbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sgbar label{display:block;color:var(--muted);font-size:13px}
+.sgbar input{width:100%;margin:4px 0 0;padding:9px}
+.sg{background:linear-gradient(180deg,var(--card),var(--surface));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.sg .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sg .sym{font-family:Georgia,serif;font-size:20px;font-weight:700}
+.sg .tf{color:var(--muted);font-size:13px;margin-left:6px}
+.dirb{font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(47,197,154,.16);color:var(--buy)}
+.dirb.sell{background:rgba(240,69,90,.16);color:var(--sell)}
+.px{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.px div{border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center}
+.px small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.px b{font-size:13px}
+.px .tp{border-color:var(--buy)}.px .sl{border-color:var(--sell)}.px .en{border-color:#4b6fe0}
+.cf{margin:12px 0 4px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.cf+.tr{height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.tr i{display:block;height:100%;background:linear-gradient(90deg,#8a6a1c,var(--gold2))}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.ft span{color:var(--muted);font-size:14px}.ft b{color:var(--buy);font-size:16px}
+@media(max-width:380px){.px{grid-template-columns:repeat(3,1fr)}}
