@@ -1,0 +1,52 @@
+/* GOLD MASTERS theme: TradingTop-style look. Loaded after style.css and mobile.css. CSS only: no features changed. */
+:root{--bg:#0d0b07;--surface:#17130b;--card:#1d1810;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold2:#f0cf7a;--ink:#1a1405;--buy:#2fc59a;--sell:#f0455a}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 500px at 50% -150px,rgba(217,169,58,.12),transparent 70%),var(--bg);color:var(--text);font-family:"Noto Sans Ethiopic","Segoe UI",system-ui,Arial,sans-serif;line-height:1.55}
+header{background:rgba(23,19,11,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:.05em;color:var(--gold)}
+header small{color:var(--muted)}
+.brand img{width:46px;height:46px}
+nav{background:var(--surface);border-bottom:1px solid var(--line);gap:4px}
+nav button{background:none;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:500;margin:0;padding:12px 14px}
+nav button:hover,nav button:focus-visible{color:var(--text);border-bottom-color:var(--gold);outline:none}
+main{padding-top:24px}
+h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--text);line-height:1.2}
+.card{background:linear-gradient(180deg,var(--card),var(--surface));border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.muted{color:var(--muted)}
+a{color:var(--gold2)}
+hr{border:0;border-top:1px solid var(--line)}
+input,select,textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:2px solid rgba(217,169,58,.35);outline-offset:0}
+input::placeholder,textarea::placeholder{color:#7d7459}
+button{background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--ink);border:0;border-radius:999px;font-weight:700;padding:11px 20px}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.chart,#tvChart{border:1px solid var(--line);border-radius:14px;color:var(--muted);background:var(--bg)}
+.quoteBox{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text)}
+table{border-collapse:separate;border-spacing:0}
+th{color:var(--gold2);font-weight:600}
+th,td{border-bottom:1px solid var(--line)}
+.licenseBox{background:rgba(47,197,154,.08);border:1px solid var(--buy);border-radius:12px}
+.licenseBox code{background:var(--bg);color:var(--gold2)}
+.cryptoBox{background:var(--bg);border:1px solid var(--gold);border-radius:12px}
+.cryptoAddr{color:var(--gold2)}
+#newsBanner{background:rgba(217,169,58,.12)!important;border:1px solid var(--gold)!important;color:var(--gold2)!important;border-radius:12px!important}
+.aiTile{background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.aiTile small{color:var(--muted)}
+.aiTile.up b{color:var(--buy)}.aiTile.down b{color:var(--sell)}
+#aiText{background:rgba(217,169,58,.07);border-left:3px solid var(--gold);border-radius:10px;color:var(--text)}
+.aiBadge,.aiLogo{border-color:var(--gold);color:var(--gold)}
+.modeRow{border-top:1px solid var(--line)}
+.sw input:checked+.slider{background:var(--gold)}
+.pricingCard{border-color:var(--gold)}
+.priceGrid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;gap:16px}
+.priceBox{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:18px 14px;text-align:left}
+.priceBox b{font-family:Georgia,serif;color:var(--text);font-size:18px;text-align:center}
+.priceBox>span{display:block;text-align:center;font-family:Georgia,serif;font-size:30px;color:var(--gold2);margin-bottom:8px}
+.priceBox.bronze{border-color:#cd7f32}.priceBox.silver{border-color:#c0c0c0}.priceBox.gold{border-color:var(--gold)}.priceBox.platinum{border-color:#5b8def}.priceBox.diamond{border-color:#a56cff}
+.priceBox ul li:before{color:var(--gold)}
+.telegram-btn{background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--ink);border-radius:999px}
+#tabbar{background:var(--surface)!important;border-top:1px solid var(--line)!important}
+#tabbar button{background:none;color:var(--muted);border-radius:0}
+#tabbar button.active{color:var(--gold)}
+@media(max-width:768px){nav button{border-bottom-width:3px!important;border-radius:0!important}}

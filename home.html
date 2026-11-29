@@ -43,6 +43,20 @@ h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
 .log li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
 .log li span:first-child{color:var(--text)}
 .cta{text-align:left}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.plan{background:var(--surface);border:2px solid var(--pc);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.plan h3{font-size:20px;margin-bottom:6px}
+.plan .pr{font-family:Georgia,serif;font-size:34px;font-weight:700;color:var(--pc);line-height:1.1}
+.plan .pe{color:var(--muted);font-size:14px;margin-bottom:14px}
+.plan ul{list-style:none;margin:0 0 18px;padding:0;flex:1;color:var(--muted);font-size:15px}
+.plan li{padding:6px 0 6px 22px;position:relative}
+.plan li::before{content:"\2713";position:absolute;left:0;color:var(--pc);font-weight:700}
+.vip{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.vip .card{padding:20px}.vip .card p{flex:none}
+.perks{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted)}
+.perks span{border-left:3px solid var(--gold);padding-left:10px}
+.nogu{color:var(--muted);font-size:14px;margin-top:20px}
 footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:14px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-bottom:28px}
 footer h4{color:var(--text);margin:0 0 8px;font-size:15px}
@@ -60,7 +74,7 @@ footer p{margin:0 0 12px;max-width:80ch}
     <a href="models.html" data-i="nat">AI Trading</a>
     <a href="home.html#plans" data-i="npl">Plans</a>
     <a href="brokers.html" data-i="nbr">Brokers</a>
-    <a href="app.html" data-i="nsi">Sign in</a>
+    <a href="index.html" data-i="nsi">Sign in</a>
     <span class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="am" aria-pressed="false">አማርኛ</button>
@@ -72,7 +86,7 @@ footer p{margin:0 0 12px;max-width:80ch}
   <section class="hero"><div class="wrap">
     <h1 data-i="h1">Think better. Trade better.</h1>
     <p data-i="hp">AI analysis and AI trading for gold, with clear risk rules and every decision recorded.</p>
-    <a class="btn" href="app.html" data-i="start">Start free</a>
+    <a class="btn" href="index.html" data-i="start">Start free</a>
   </div></section>
 
   <section class="block" id="engines"><div class="wrap">
@@ -82,7 +96,7 @@ footer p{margin:0 0 12px;max-width:80ch}
       <article class="card">
         <h3 data-i="r1">AI Reasoning</h3>
         <p data-i="r2">Think with AI. Get a gold brief that explains the trend, key levels and news risk in plain words.</p>
-        <a class="btn ghost" href="app.html" data-i="r3">Open AI Reasoning</a>
+        <a class="btn ghost" href="index.html" data-i="r3">Open AI Reasoning</a>
       </article>
       <article class="card">
         <h3 data-i="t1">AI Trading</h3>
@@ -101,7 +115,7 @@ footer p{margin:0 0 12px;max-width:80ch}
       <li><span data-i="l4">News filter</span><span data-i="l5">Trading paused before high-impact news</span></li>
       <li><span data-i="l6">Risk check</span><span data-i="l7">Position size set from your risk %</span></li>
     </ul>
-    <p style="margin-top:20px"><a class="btn ghost" href="app.html" data-i="start">Start free</a></p>
+    <p style="margin-top:20px"><a class="btn ghost" href="index.html" data-i="start">Start free</a></p>
   </div></section>
 
   <section class="block" id="alerts"><div class="wrap">
@@ -109,17 +123,21 @@ footer p{margin:0 0 12px;max-width:80ch}
     <p class="lead" data-i="a2">Get news alerts and signals on your phone through Telegram, and install the app to your home screen.</p>
   </div></section>
 
-  <section class="block cta" id="plans"><div class="wrap">
-    <h2 data-i="p1">Choose your plan</h2>
-    <p class="lead" data-i="p2">Compare membership plans and pick the one that fits your trading.</p>
-    <a class="btn" href="app.html" data-i="p3">View plans</a>
+  <section class="block" id="plans"><div class="wrap">
+    <h2 data-i="p1">Membership levels</h2>
+    <p class="lead" data-i="p2">Choose the plan that fits your trading.</p>
+    <div class="plans" id="plangrid"></div>
+    <h3 style="margin-top:36px" data-i="vt">Exclusive VIP group benefits</h3>
+    <div class="vip" id="vipgrid"></div>
+    <div class="perks" id="perks"></div>
+    <p class="nogu" data-i="ng">Plans give access to signals and tools. They do not guarantee profit.</p>
   </div></section>
 </main>
 
 <footer><div class="wrap">
   <h3 style="margin-bottom:20px;color:var(--text)" data-i="h1">Think better. Trade better.</h3>
   <div class="cols">
-    <div><h4 data-i="f1">Product</h4><a href="app.html" data-i="p3">View plans</a><a href="#engines" data-i="n2">AI Insights</a><a href="models.html" data-i="n3">AI Trading</a></div>
+    <div><h4 data-i="f1">Product</h4><a href="#plans" data-i="p3">View plans</a><a href="#engines" data-i="n2">AI Insights</a><a href="models.html" data-i="n3">AI Trading</a></div>
     <div><h4 data-i="f2">Company</h4><a href="#record" data-i="f3">Track record</a></div>
     <div><h4 data-i="f4">Legal</h4><a href="#risk" data-i="f5">Risk disclosure</a></div>
   </div>
@@ -138,7 +156,7 @@ t1:"AI Trading",t2:"Trade with AI. Pick a model, connect your MT5 account and le
 l1:"Everything, recorded.",l2:"Every signal and AI action is written to a log, so you can review what happened and why.",sample:"Sample entries",
 l3:"Entry, stop loss and take profits saved",l4:"News filter",l5:"Trading paused before high-impact news",l6:"Risk check",l7:"Position size set from your risk %",
 a1:"Never miss what matters.",a2:"Get news alerts and signals on your phone through Telegram, and install the app to your home screen.",
-p1:"Choose your plan",p2:"Compare membership plans and pick the one that fits your trading.",p3:"View plans",
+p1:"Membership levels",vt:"Exclusive VIP group benefits",ng:"Plans give access to signals and tools. They do not guarantee profit.",p2:"Choose the plan that fits your trading.",p3:"View plans",
 f1:"Product",f2:"Company",f3:"Track record",f4:"Legal",f5:"Risk disclosure",rwt:"Risk warning:",
 rw:"GOLD MASTERS provides AI-driven market analysis. It is not investment advice and never promises profit. Trading carries high risk and you may lose part or all of your capital. All trading decisions are yours.",
 dis:"GOLD MASTERS does not hold client funds. AI trading runs only after you authorize it, and you are responsible for the results."},
@@ -150,12 +168,18 @@ t1:"AI ትሬዲንግ",t2:"ከ AI ጋር ተገበያዩ። ሞዴል ይምረ
 l1:"ሁሉም ነገር ተመዝግቧል።",l2:"እያንዳንዱ ሲግናልና የ AI ተግባር በመዝገብ ውስጥ ይጻፋል፣ ምን እንደተፈጠረና ለምን እንደሆነ መመልከት ይችላሉ።",sample:"ናሙና መዝገቦች",
 l3:"መግቢያ፣ ስቶፕ ሎስና ቴክ ፕሮፊት ተቀምጠዋል",l4:"የዜና ማጣሪያ",l5:"ከፍተኛ ተጽዕኖ ካለው ዜና በፊት ትሬዲንግ ቆሟል",l6:"የአደጋ ፍተሻ",l7:"የፖዚሽን መጠን ከአደጋ % ተወስኗል",
 a1:"አስፈላጊውን አያምልጥዎ።",a2:"የዜና ማንቂያዎችንና ሲግናሎችን በቴሌግራም በስልክዎ ያግኙ፣ መተግበሪያውንም ወደ መነሻ ማያዎ ይጫኑ።",
-p1:"ፕላንዎን ይምረጡ",p2:"የአባልነት ፕላኖችን አወዳድረው ለትሬዲንግዎ የሚሆነውን ይምረጡ።",p3:"ፕላኖችን ይመልከቱ",
+p1:"የአባልነት ደረጃዎች",vt:"ልዩ የ VIP ቡድን ጥቅሞች",ng:"ፕላኖች የሲግናሎችና የመሳሪያዎች መዳረሻ ይሰጣሉ። ትርፍን አያረጋግጡም።",p2:"የአባልነት ፕላኖችን አወዳድረው ለትሬዲንግዎ የሚሆነውን ይምረጡ።",p3:"ፕላኖችን ይመልከቱ",
 f1:"ምርት",f2:"ድርጅት",f3:"የውጤት መዝገብ",f4:"ህጋዊ",f5:"የአደጋ መግለጫ",rwt:"የአደጋ ማስጠንቀቂያ፦",
 rw:"GOLD MASTERS በ AI የሚመራ የገበያ ትንተና ይሰጣል። ይህ የኢንቨስትመንት ምክር አይደለም፣ ትርፍንም በፍጹም አይሰጥም። ትሬዲንግ ከፍተኛ አደጋ አለው፣ ከካፒታልዎ የተወሰነውን ወይም ሁሉንም ሊያጡ ይችላሉ። ሁሉም የትሬዲንግ ውሳኔዎች የእርስዎ ናቸው።",
 dis:"GOLD MASTERS የደንበኞችን ገንዘብ አይይዝም። AI ትሬዲንግ የሚሰራው እርስዎ ፈቃድ ከሰጡ በኋላ ብቻ ነው፣ ለውጤቱም እርስዎ ኃላፊ ነዎት።"}
 };
+var PL=[["Bronze", "ነሐስ", "$50", "/ 30 days", "/ 30 ቀናት", "#b87333", [["Daily gold signals", "ዕለታዊ የወርቅ ሲግናሎች"], ["Entry price, SL and TP", "የመግቢያ ዋጋ፣ SL እና TP"], ["Basic gold market analysis", "መሰረታዊ የወርቅ ገበያ ትንተና"]]], ["Silver", "ብር", "$200", "/ 90 days", "/ 90 ቀናት", "#a9b0bb", [["All Bronze benefits", "ሁሉም የነሐስ ጥቅሞች"], ["Advanced market analysis", "የላቀ የገበያ ትንተና"], ["Signal history", "የሲግናል ታሪክ"], ["Weekly reports", "ሳምንታዊ ሪፖርቶች"]]], ["Gold", "ወርቅ", "$350", "/ 180 days", "/ 180 ቀናት", "#d9a93a", [["All Silver benefits", "ሁሉም የብር ጥቅሞች"], ["Sniper entry signals", "ስናይፐር የመግቢያ ሲግናሎች"], ["Quick entry signals", "ፈጣን የመግቢያ ሲግናሎች"], ["Multi-timeframe analysis", "ባለብዙ የጊዜ ክፈፍ ትንተና"], ["Trading education", "የትሬዲንግ ትምህርት"]]], ["Platinum", "ፕላቲነም", "$500", "/ 365 days", "/ 365 ቀናት", "#5b8def", [["All Gold benefits", "ሁሉም የወርቅ ጥቅሞች"], ["VIP GOLD group access", "የ VIP GOLD ቡድን መዳረሻ"], ["Priority support", "ቅድሚያ ድጋፍ"], ["Premium reports", "ፕሪሚየም ሪፖርቶች"], ["Referral eligibility", "ለሪፈራል ብቁነት"], ["Live trading education", "የቀጥታ የትሬዲንግ ትምህርት"]]], ["Diamond", "አልማዝ", "$1,500", "/ lifetime", "/ ዕድሜ ልክ", "#a56be0", [["All Platinum benefits", "ሁሉም የፕላቲነም ጥቅሞች"], ["Lifetime membership", "የዕድሜ ልክ አባልነት"], ["VIP GOLD and VIP DIAMOND access", "የ VIP GOLD እና VIP DIAMOND መዳረሻ"], ["Lifetime education", "የዕድሜ ልክ ትምህርት"], ["Referral eligibility", "ለሪፈራል ብቁነት"], ["Exclusive benefits", "ልዩ ጥቅሞች"]]]],VP=[["One-to-one mentorship", "Personal guidance and trading support", "የአንድ ለአንድ አማካሪነት", "የግል መመሪያና የትሬዲንግ ድጋፍ"], ["Timely, high-quality signals", "Signals delivered on time", "ወቅታዊና ጥራት ያላቸው ሲግናሎች", "በወቅቱ የሚደርሱ ሲግናሎች"], ["Exclusive membership meetings", "Live sessions and strategy reviews", "ልዩ የአባላት ስብሰባዎች", "የቀጥታ ክፍለ ጊዜዎችና የስትራቴጂ ግምገማ"]],PX=[["Advanced analysis", "የላቀ ትንተና"], ["25% referral commission", "25% የሪፈራል ኮሚሽን"], ["GOLD MASTERS wallet", "የ GOLD MASTERS ዋሌት"], ["24/7 support", "24/7 ድጋፍ"]];
+function renderPlans(l){var a=l==='am',j=a?1:0;
+ document.getElementById('plangrid').innerHTML=PL.map(function(p){return '<article class="plan" style="--pc:'+p[5]+'"><h3>'+(a?p[1]+' አባል':p[0]+' member')+'</h3><div class="pr">'+p[2]+'</div><div class="pe">'+(a?p[4]:p[3])+'</div><ul>'+p[6].map(function(b){return '<li>'+b[j]+'</li>'}).join('')+'</ul><a class="btn" href="index.html">'+(a?'አሁን ተቀላቀል':'Join now')+'</a></article>'}).join('');
+ document.getElementById('vipgrid').innerHTML=VP.map(function(v){return '<div class="card"><h3>'+(a?v[2]:v[0])+'</h3><p>'+(a?v[3]:v[1])+'</p></div>'}).join('');
+ document.getElementById('perks').innerHTML=PX.map(function(x){return '<span>'+x[j]+'</span>'}).join('');}
 function setLang(l){
+  renderPlans(l);
   document.documentElement.lang=l;
   document.querySelectorAll("[data-i]").forEach(function(e){var v=T[l][e.getAttribute("data-i")];if(v)e.textContent=v});
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
@@ -163,7 +187,7 @@ function setLang(l){
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
 var s="en";try{s=localStorage.getItem("gm-lang")||"en"}catch(e){}
-if(s!=="en")setLang(s);
+if(s!=="en")setLang(s);else renderPlans("en");
 </script>
 </body>
 </html>
