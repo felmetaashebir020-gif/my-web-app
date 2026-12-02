@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOLD MASTERS – Signal history</title>
+<style>
+:root{--bg:#0d0b07;--surface:#17130b;--card:#1d1810;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold2:#f0cf7a;--ink:#1a1405;--buy:#2fc59a;--sell:#f0455a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#faf6ea;--surface:#fffdf6;--card:#fffdf6;--line:#e4d9b8;--text:#2a2210;--muted:#6f6547;--gold:#9a6f0a;--gold2:#c79a2c;--ink:#fff;--buy:#14866a;--sell:#c4283c}}
+:root[data-theme="dark"]{--bg:#0d0b07;--surface:#17130b;--card:#1d1810;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--gold2:#f0cf7a;--ink:#1a1405;--buy:#2fc59a;--sell:#f0455a}
+html{color-scheme:dark light}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}.top>div{max-width:720px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.04em;color:var(--gold);text-decoration:none}
+nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a[aria-current]{color:var(--text)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang button{background:none;border:0;color:var(--muted);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+h1{font-family:Georgia,serif;font-size:clamp(26px,5vw,36px);margin:0 0 6px;line-height:1.15}h2{font-family:Georgia,serif;font-size:19px;margin:24px 0 10px}
+p{color:var(--muted);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.st small{display:block;color:var(--muted);font-size:12px}.st b{font-size:24px;font-family:Georgia,serif}
+.st.w b{color:var(--buy)}.st.l b{color:var(--sell)}.st.g b{color:var(--gold2)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd b{font-size:17px}.hd small{color:var(--muted)}
+.tag{font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px;background:rgba(47,197,154,.16);color:var(--buy)}.tag.sell{background:rgba(240,69,90,.16);color:var(--sell)}
+.res{display:inline-block;margin-top:8px;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:700;border:1px solid var(--line)}
+.res.win{color:var(--buy);border-color:var(--buy)}.res.loss{color:var(--sell);border-color:var(--sell)}.res.neutral{color:var(--muted)}
+.lv{color:var(--muted);font-size:13px;margin-top:6px}
+.note{border-left:3px solid var(--gold);padding-left:12px;color:var(--muted);font-size:14px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top"><div><a class="brand" href="home.html">GOLD MASTERS</a>
+<nav><a href="home.html" data-i="n1">Overview</a><a href="history.html" aria-current="page" data-i="n2">Signal history</a><a href="app.html" data-i="n3">AI app</a>
+<span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="am" aria-pressed="false">አማርኛ</button></span></nav></div></div>
+<main>
+<h1 data-i="h1">Signal history</h1>
+<p data-i="sub">Every closed signal is recorded here, winners and losers.</p>
+<div class="stats" id="stats"></div>
+<p class="note" id="note" data-i="note">Results are recorded by the GOLD MASTERS team. A win rate alone does not show profit. Past results never guarantee future results.</p>
+<h2 data-i="rec">Recent closed signals</h2>
+<div id="list"><p data-i="load">Loading…</p></div>
+<a class="btn" href="index.html" data-i="cta">Join GOLD MASTERS</a>
+<p style="margin-top:20px;font-size:13px" data-i="rw">Risk warning: GOLD MASTERS provides AI-driven analysis, not investment advice, and never promises profit. Trading carries high risk and you may lose your capital.</p>
+</main>
+<script>
+var API="https://my-web-app-1-ge6h.onrender.com",L="en",D=null;
+try{L=localStorage.getItem("gm-lang")==="am"?"am":"en"}catch(e){}
+var T={en:{n1:"Overview",n2:"Signal history",n3:"AI app",h1:"Signal history",sub:"Every closed signal is recorded here, winners and losers.",note:"Results are recorded by the GOLD MASTERS team. A win rate alone does not show profit. Past results never guarantee future results.",rec:"Recent closed signals",load:"Loading…",cta:"Join GOLD MASTERS",rw:"Risk warning: GOLD MASTERS provides AI-driven analysis, not investment advice, and never promises profit. Trading carries high risk and you may lose your capital.",
+tot:"Closed signals",win:"Reached TP1 or more",los:"Stopped out",be:"Break-even",wr:"Win rate",none:"No closed signals recorded yet.",nowr:"n/a",t1:"Reached TP1",t2:"Reached TP2",t3:"Reached TP3",wn:"Win: reached TP",ls:"Loss: stop loss hit",bk:"Break-even",cn:"Cancelled",en:"Entry",sl:"SL",err:"Could not load the history right now."},
+am:{n1:"አጠቃላይ እይታ",n2:"የሲግናል ታሪክ",n3:"AI መተግበሪያ",h1:"የሲግናል ታሪክ",sub:"የተዘጉ ሲግናሎች ሁሉ እዚህ ይመዘገባሉ፣ አሸናፊዎችም ተሸናፊዎችም።",note:"ውጤቶቹ በ GOLD MASTERS ቡድን የተመዘገቡ ናቸው። የድል መጠን ብቻውን ትርፍን አያሳይም። ያለፉ ውጤቶች የወደፊቱን በፍጹም አያረጋግጡም።",rec:"የቅርብ ጊዜ የተዘጉ ሲግናሎች",load:"በመጫን ላይ…",cta:"GOLD MASTERS ይቀላቀሉ",rw:"የአደጋ ማስጠንቀቂያ፦ GOLD MASTERS በ AI የሚመራ ትንተና ይሰጣል፣ የኢንቨስትመንት ምክር አይደለም፣ ትርፍንም በፍጹም አይሰጥም። ትሬዲንግ ከፍተኛ አደጋ አለው፣ ካፒታልዎን ሊያጡ ይችላሉ።",
+tot:"የተዘጉ ሲግናሎች",win:"TP1 እና በላይ የደረሱ",los:"ስቶፕ የተመታ",be:"ሚዛን (break-even)",wr:"የድል መጠን",none:"ገና የተዘጋ ሲግናል አልተመዘገበም።",nowr:"የለም",t1:"TP1 የደረሱ",t2:"TP2 የደረሱ",t3:"TP3 የደረሱ",wn:"ድል፦ TP ደርሷል",ls:"ኪሳራ፦ ስቶፕ ሎስ ተመታ",bk:"ሚዛን",cn:"የተሰረዘ",en:"መግቢያ",sl:"SL",err:"ታሪኩን አሁን መጫን አልተቻለም።"}};
+function t(k){return T[L][k]||k}function $(i){return document.getElementById(i)}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function draw(){
+ if(!D)return;var s=D.stats,wr=s.win_rate==null?t("nowr"):s.win_rate+"%";
+ $("stats").innerHTML=[["g",t("tot"),s.total],["w",t("win"),s.wins],["l",t("los"),s.losses],["",t("be"),s.breakeven],["g",t("wr"),wr],["",t("t1"),s.tp1],["",t("t2"),s.tp2],["",t("t3"),s.tp3]].map(function(x){return '<div class="st '+x[0]+'"><small>'+esc(x[1])+'</small><b>'+esc(x[2])+'</b></div>'}).join("");
+ $("list").innerHTML=D.signals.length?D.signals.map(function(x){var buy=/buy/i.test(x.direction),r=+x.tp_reached||0,cls,txt;
+  if(x.outcome==="CANCELLED"){cls="neutral";txt=t("cn")}else if(x.outcome==="BE"&&r===0){cls="neutral";txt=t("bk")}else if(r>=1){cls="win";txt=t("wn")+r}else{cls="loss";txt=t("ls")}
+  return '<div class="row"><div class="hd"><b>'+esc(x.symbol)+' <small>'+esc(x.timeframe||"")+'</small></b><span class="tag'+(buy?"":" sell")+'">'+esc(x.direction)+'</span></div><div class="lv">'+t("en")+" "+esc(x.entry)+" • "+t("sl")+" "+esc(x.sl)+" • TP1 "+esc(x.tp1)+" • TP2 "+esc(x.tp2)+(x.tp3!=null?" • TP3 "+esc(x.tp3):"")+'</div><span class="res '+cls+'">'+esc(txt)+'</span> <small class="lv">'+esc((x.closed_at||"").slice(0,10))+'</small></div>'}).join(""):"<p>"+t("none")+"</p>";
+}
+function setLang(l){L=l;document.documentElement.lang=l;try{localStorage.setItem("gm-lang",l)}catch(e){}
+ document.querySelectorAll("[data-i]").forEach(function(e){var v=T[l][e.dataset.i];if(v)e.textContent=v});
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});draw()}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+setLang(L);
+fetch(API+"/api/history").then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;D=j;draw()}).catch(function(){$("list").innerHTML="<p>"+t("err")+"</p>"});
+</script>
+</body>
+</html>
