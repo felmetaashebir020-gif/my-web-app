@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GOLD MASTERS – Record results (admin)</title>
+<style>body{margin:0;background:#0d0b07;color:#f3ecd9;font:16px/1.5 system-ui,sans-serif;padding:16px;max-width:640px;margin:0 auto}h1{font-family:Georgia,serif;color:#d9a93a;font-size:22px}input{width:100%;background:#17130b;color:#f3ecd9;border:1px solid #3a3220;border-radius:10px;padding:11px;font:inherit;margin:6px 0 10px}button{background:#d9a93a;color:#1a1405;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;margin:4px 4px 0 0}button.sl{background:#f0455a;color:#fff}button.g{background:none;color:#d9a93a;border:1px solid #d9a93a}.c{background:#1d1810;border:1px solid #3a3220;border-radius:12px;padding:12px;margin:10px 0}small{color:#a99f84}#m{color:#f0cf7a;min-height:1.4em}</style></head>
+<body><h1>Record signal results</h1>
+<small>Admin only. Record what really happened. Each action also posts to your Telegram signal channel (if TELEGRAM_SIGNAL_CHAT_ID is set).</small>
+<input id="k" type="password" placeholder="Admin key" autocomplete="off"><button id="go" class="g">Load open signals</button><p id="m" role="status"></p><div id="l"></div>
+<script>
+var API="https://my-web-app-1-ge6h.onrender.com";
+function $(i){return document.getElementById(i)}function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+try{$("k").value=sessionStorage.getItem("gmAdm")||""}catch(e){}
+async function call(p,o){var r=await fetch(API+p,Object.assign({headers:{"Content-Type":"application/json","X-Admin-Key":$("k").value}},o||{}));var j=await r.json();if(!r.ok)throw new Error(j.error||"Failed");return j}
+async function load(){try{sessionStorage.setItem("gmAdm",$("k").value)}catch(e){}
+ try{var j=await call("/api/admin/signals-open");$("m").textContent=j.signals.length?"":"No open signals.";
+  $("l").innerHTML=j.signals.map(function(s){return '<div class="c"><b>#'+s.id+" "+esc(s.symbol)+" "+esc(s.direction)+"</b> <small>"+esc(s.timeframe||"")+'</small><br><small>Entry '+esc(s.entry)+" • SL "+esc(s.sl)+" • TP1 "+esc(s.tp1)+" • TP2 "+esc(s.tp2)+(s.tp3!=null?" • TP3 "+esc(s.tp3):"")+" • reached TP"+(s.tp_reached||0)+"</small><br>"+["TP1","TP2","TP3"].map(function(e){return '<button data-i="'+s.id+'" data-e="'+e+'">'+e+" hit</button>"}).join("")+'<button class="sl" data-i="'+s.id+'" data-e="SL">SL hit</button><button class="g" data-i="'+s.id+'" data-e="BE">Break-even</button><button class="g" data-i="'+s.id+'" data-e="CANCEL">Cancel</button></div>'}).join("");
+  document.querySelectorAll("#l button").forEach(function(b){b.onclick=async function(){if(!confirm("Record "+b.dataset.e+" for signal #"+b.dataset.i+"? This posts to Telegram and cannot be undone."))return;try{await call("/api/admin/signal-result",{method:"POST",body:JSON.stringify({id:+b.dataset.i,event:b.dataset.e})});$("m").textContent="Saved.";load()}catch(e){$("m").textContent=e.message}}})
+ }catch(e){$("m").textContent=e.message;$("l").innerHTML=""}}
+$("go").onclick=load;
+</script></body></html>

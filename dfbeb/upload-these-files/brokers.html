@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOLD MASTERS – Broker for AI Trading</title>
+<style>
+:root{--bg:#14110b;--surface:#1e1a11;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--ink:#1a1405;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#faf6ea;--surface:#fffdf6;--line:#e4d9b8;--text:#2a2210;--muted:#6f6547;--gold:#9a6f0a;--ink:#fff}}
+:root[data-theme="dark"]{--bg:#14110b;--surface:#1e1a11;--line:#3a3220;--text:#f3ecd9;--muted:#a99f84;--gold:#d9a93a;--ink:#1a1405}
+html{color-scheme:dark light;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans Ethiopic","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;letter-spacing:.04em;color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--text)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+.hero{padding:72px 0 40px}
+h1{font-size:clamp(32px,5.5vw,50px);max-width:18ch;margin-bottom:14px}
+.hero p{color:var(--muted);max-width:60ch;margin:0;font-size:18px}
+section.block{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:10px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.broker{background:var(--surface);border:1px solid var(--gold);border-radius:12px;padding:28px;max-width:640px}
+.broker h3{font-size:28px;margin-bottom:6px}
+.broker .role{color:var(--gold);margin:0 0 16px;font-size:14px}
+.broker ul{margin:0 0 22px;padding:0;list-style:none;color:var(--muted)}
+.broker li{padding:8px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border-radius:8px;padding:12px 22px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.note{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:62ch}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.prose p{color:var(--muted);max-width:70ch;margin:0 0 14px}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 12px;max-width:80ch}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">GOLD MASTERS</div>
+  <nav aria-label="Main">
+    <a href="home.html" data-i="nv">Overview</a>
+    <a href="ai.html" data-i="nai">AI Insights</a>
+    <a href="models.html" data-i="nat">AI Trading</a>
+    <a href="home.html#plans" data-i="npl">Plans</a>
+    <a href="brokers.html" data-i="nbr" aria-current="page">Brokers</a>
+    <a href="history.html" data-i="nhs">Track record</a>
+    <a href="index.html" data-i="nsi">Sign in</a>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="am" aria-pressed="false">አማርኛ</button>
+    </span>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <h1 data-i="h1">The broker for GOLD MASTERS AI Trading</h1>
+    <p data-i="hp">Connect an Exness MT5 account to run GOLD MASTERS models on gold. Exness is the only broker we support.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2 data-i="b1">Supported broker</h2>
+    <p class="lead" data-i="b2">Suitable for gold signals and automated execution through MT5.</p>
+    <article class="broker">
+      <h3>Exness</h3>
+      <p class="role" data-i="role">Auto trading</p>
+      <ul>
+        <li data-i="l1">Supports MetaTrader 5 (MT5)</li>
+        <li data-i="l2">Offers gold (XAUUSD) trading</li>
+        <li data-i="l3">Connects to GOLD MASTERS models with your MT5 login</li>
+        <li data-i="l4">You keep full control of your account and funds</li>
+      </ul>
+      <a class="btn" href="index.html" data-i="open">Open auto-trading account</a>
+      <p class="note" data-i="avail">Check that Exness is available in your country and that its terms suit you before you open an account.</p>
+    </article>
+  </div></section>
+
+  <section class="block"><div class="wrap prose">
+    <h2 data-i="w1">Why the broker matters</h2>
+    <p data-i="w2">Even a good signal can give poor results if the execution environment is unstable. Entry speed, slippage and reliable stop-loss handling all affect the outcome of an automated trade.</p>
+    <p data-i="w3">That is why GOLD MASTERS supports one broker, so we can focus on making execution consistent.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2 data-i="k1">What we look for in a broker</h2>
+    <p class="lead" data-i="k2">Automated trading depends on predictable order behavior.</p>
+    <div class="crit">
+      <article class="card"><h3 data-i="k3t">Order execution speed</h3><p data-i="k3">Consistent time between sending an order and getting it filled.</p></article>
+      <article class="card"><h3 data-i="k4t">Slippage</h3><p data-i="k4">Small gaps between the signal price and the actual fill, in calm and volatile markets.</p></article>
+      <article class="card"><h3 data-i="k5t">Order reliability</h3><p data-i="k5">Stop losses, take profits and pending orders that work as set.</p></article>
+      <article class="card"><h3 data-i="k6t">Automation support</h3><p data-i="k6">Compatibility with MT5 and expert advisors.</p></article>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap prose">
+    <h2 data-i="d1">Risk disclosure</h2>
+    <p data-i="d2">GOLD MASTERS provides analysis and technical tools only. We are not a broker, we do not open accounts, hold funds or trade for you without your authorization.</p>
+    <p data-i="d3">The broker shown here is mentioned for information and technical compatibility. You decide whether to open an account, deposit and trade, and you carry all related risk.</p>
+    <p data-i="d4">Signals and analysis are not investment advice and never guarantee returns. Past performance does not predict future results. Make sure your use of the service follows the laws in your country.</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong data-i="rwt">Risk warning:</strong> <span data-i="rw">GOLD MASTERS provides AI-driven market analysis. It is not investment advice and never promises profit. Trading carries high risk and you may lose part or all of your capital. All trading decisions are yours.</span></p>
+  <p>© 2026 GOLD MASTERS</p>
+</div></footer>
+
+<script>
+var T={
+en:{nhs:"Track record",nv:"Overview",nai:"AI Insights",nat:"AI Trading",npl:"Plans",nbr:"Brokers",nsi:"Sign in",nb:"Brokers",n1:"Overview",n2:"AI Insights",n3:"AI Trading",n4:"Plans",h1:"The broker for GOLD MASTERS AI Trading",
+hp:"Connect an Exness MT5 account to run GOLD MASTERS models on gold. Exness is the only broker we support.",
+b1:"Supported broker",b2:"Suitable for gold signals and automated execution through MT5.",role:"Auto trading",
+l1:"Supports MetaTrader 5 (MT5)",l2:"Offers gold (XAUUSD) trading",l3:"Connects to GOLD MASTERS models with your MT5 login",l4:"You keep full control of your account and funds",
+open:"Open auto-trading account",avail:"Check that Exness is available in your country and that its terms suit you before you open an account.",
+w1:"Why the broker matters",w2:"Even a good signal can give poor results if the execution environment is unstable. Entry speed, slippage and reliable stop-loss handling all affect the outcome of an automated trade.",
+w3:"That is why GOLD MASTERS supports one broker, so we can focus on making execution consistent.",
+k1:"What we look for in a broker",k2:"Automated trading depends on predictable order behavior.",
+k3t:"Order execution speed",k3:"Consistent time between sending an order and getting it filled.",
+k4t:"Slippage",k4:"Small gaps between the signal price and the actual fill, in calm and volatile markets.",
+k5t:"Order reliability",k5:"Stop losses, take profits and pending orders that work as set.",
+k6t:"Automation support",k6:"Compatibility with MT5 and expert advisors.",
+d1:"Risk disclosure",d2:"GOLD MASTERS provides analysis and technical tools only. We are not a broker, we do not open accounts, hold funds or trade for you without your authorization.",
+d3:"The broker shown here is mentioned for information and technical compatibility. You decide whether to open an account, deposit and trade, and you carry all related risk.",
+d4:"Signals and analysis are not investment advice and never guarantee returns. Past performance does not predict future results. Make sure your use of the service follows the laws in your country.",
+rwt:"Risk warning:",rw:"GOLD MASTERS provides AI-driven market analysis. It is not investment advice and never promises profit. Trading carries high risk and you may lose part or all of your capital. All trading decisions are yours."},
+am:{nhs:"የውጤት መዝገብ",nv:"አጠቃላይ እይታ",nai:"AI ትንታኔ",nat:"AI ትሬዲንግ",npl:"ፕላኖች",nbr:"ብሮከር",nsi:"ግባ",nb:"ብሮከር",n1:"አጠቃላይ እይታ",n2:"AI ትንታኔ",n3:"AI ትሬዲንግ",n4:"ፕላኖች",h1:"ለ GOLD MASTERS AI ትሬዲንግ ብሮከር",
+hp:"GOLD MASTERS ሞዴሎችን በወርቅ ላይ ለማስኬድ የ Exness MT5 አካውንት ያገናኙ። Exness የምንደግፈው ብቸኛ ብሮከር ነው።",
+b1:"የሚደገፈው ብሮከር",b2:"ለወርቅ ሲግናሎችና በ MT5 በኩል ለራስ-ሰር ትሬዲንግ ተስማሚ።",role:"ራስ-ሰር ትሬዲንግ",
+l1:"MetaTrader 5 (MT5) ይደግፋል",l2:"የወርቅ (XAUUSD) ትሬዲንግ ያቀርባል",l3:"በ MT5 መግቢያዎ ከ GOLD MASTERS ሞዴሎች ጋር ይገናኛል",l4:"በአካውንትዎና በገንዘብዎ ላይ ሙሉ ቁጥጥር የእርስዎ ነው",
+open:"የራስ-ሰር ትሬዲንግ አካውንት ክፈት",avail:"አካውንት ከመክፈትዎ በፊት Exness በአገርዎ መገኘቱንና ውሎቹ እንደሚስማሙዎት ያረጋግጡ።",
+w1:"ብሮከር ለምን አስፈላጊ ነው",w2:"ጥሩ ሲግናልም ቢሆን የትሬድ አፈጻጸም አካባቢው ያልተረጋጋ ከሆነ ደካማ ውጤት ሊሰጥ ይችላል። የመግቢያ ፍጥነት፣ ስሊፔጅና አስተማማኝ የስቶፕ ሎስ አያያዝ ሁሉም የራስ-ሰር ትሬድን ውጤት ይነካሉ።",
+w3:"ለዚህ ነው GOLD MASTERS አንድ ብሮከር ብቻ የሚደግፈው፤ አፈጻጸሙን ወጥ ለማድረግ እንድናተኩር።",
+k1:"በብሮከር ውስጥ የምንመለከተው",k2:"ራስ-ሰር ትሬዲንግ ሊገመት በሚችል የትዕዛዝ አፈጻጸም ላይ የተመሰረተ ነው።",
+k3t:"የትዕዛዝ አፈጻጸም ፍጥነት",k3:"ትዕዛዝ በመላክና በመሞላት መካከል ወጥ የሆነ ጊዜ።",
+k4t:"ስሊፔጅ",k4:"በተረጋጋና በተለዋዋጭ ገበያ ውስጥ በሲግናል ዋጋና በእውነተኛ መሙያ ዋጋ መካከል ያለ ትንሽ ልዩነት።",
+k5t:"የትዕዛዝ አስተማማኝነት",k5:"እንደተቀመጡ የሚሰሩ ስቶፕ ሎስ፣ ቴክ ፕሮፊትና በመጠባበቅ ላይ ያሉ ትዕዛዞች።",
+k6t:"የራስ-ሰር ድጋፍ",k6:"ከ MT5 እና ከኤክስፐርት አድቫይዘሮች ጋር ተኳሃኝነት።",
+d1:"የአደጋ መግለጫ",d2:"GOLD MASTERS ትንተናና ቴክኒካዊ መሳሪያዎችን ብቻ ይሰጣል። እኛ ብሮከር አይደለንም፣ አካውንት አንከፍትም፣ ገንዘብ አንይዝም፣ ያለ ፈቃድዎም ለእርስዎ አንገበያይም።",
+d3:"እዚህ የተጠቀሰው ብሮከር ለመረጃና ለቴክኒካዊ ተኳሃኝነት ብቻ ነው። አካውንት መክፈት፣ ገንዘብ ማስገባትና መገበያየት የእርስዎ ውሳኔ ነው፣ ተያያዥ አደጋዎችንም ሁሉ እርስዎ ይሸከማሉ።",
+d4:"ሲግናሎችና ትንተና የኢንቨስትመንት ምክር አይደሉም፣ ትርፍንም በፍጹም አያረጋግጡም። ያለፈው አፈጻጸም የወደፊቱን አይተነብይም። አገልግሎቱን መጠቀምዎ በአገርዎ ህግ መሰረት መሆኑን ያረጋግጡ።",
+rwt:"የአደጋ ማስጠንቀቂያ፦",rw:"GOLD MASTERS በ AI የሚመራ የገበያ ትንተና ይሰጣል። ይህ የኢንቨስትመንት ምክር አይደለም፣ ትርፍንም በፍጹም አይሰጥም። ትሬዲንግ ከፍተኛ አደጋ አለው፣ ከካፒታልዎ የተወሰነውን ወይም ሁሉንም ሊያጡ ይችላሉ። ሁሉም የትሬዲንግ ውሳኔዎች የእርስዎ ናቸው።"}
+};
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(function(e){var v=T[l][e.getAttribute("data-i")];if(v)e.textContent=v});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+  try{localStorage.setItem("gm-lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
+var s="en";try{s=localStorage.getItem("gm-lang")||"en"}catch(e){}
+if(s!=="en")setLang(s);
+</script>
+</body>
+</html>
